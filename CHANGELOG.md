@@ -8,6 +8,39 @@ que está publicando e a usa como nota do release e na janela de
 atualização. **Publicar sem a seção correspondente falha de propósito** —
 uma versão sem nota é uma versão que ninguém sabe se deve instalar.
 
+## 1.1.6
+
+Três mudanças no que acontece quando a internet do estúdio engasga. Vieram
+da análise das quedas da Regional em dezembro, comparando o registro do
+programa com o do servidor, segundo a segundo.
+
+### Correções
+
+**A rádio volta ao ar mais depressa depois de uma queda.** Quando a
+conexão cai, o servidor da emissora segura o lugar da transmissão por até
+30 segundos antes de liberá-lo, e recusa qualquer tentativa nesse
+intervalo. O programa esperava cada vez mais entre uma tentativa e outra
+e, quando o lugar enfim ficava livre, levava em média uns 19 segundos
+para perceber. Agora, enquanto o servidor responde que o lugar está
+ocupado, o programa tenta de novo a cada 2 segundos, e volta ao ar logo
+que o lugar é liberado.
+
+**O programa não desiste mais de uma conexão que ia voltar.** Numa
+engasgada da internet, o programa largava a conexão depois de 8 segundos
+sem conseguir enviar — e aí precisava esperar o servidor liberar o lugar.
+Muitas vezes a internet voltaria poucos segundos depois. Agora ele espera
+até 25 segundos: se a internet volta nesse tempo, a transmissão continua
+na mesma conexão, sem queda.
+
+### Novidade
+
+**Aviso de upload insuficiente.** Quando a internet do estúdio passa a
+enviar menos áudio do que o tempo real, o servidor esgota a reserva e a
+rádio cai para a playlist, mesmo com o programa dizendo "No ar". Agora o
+cartão do ON AIR mostra o aviso, e o registro de eventos anota quando
+começou e quanto durou. O aviso aparece junto com a queda, não antes —
+mas deixa claro que o motivo foi a internet, e não o programa.
+
 ## 1.1.5
 
 Uma correção importante e uma melhoria de som.
