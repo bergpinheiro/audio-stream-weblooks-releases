@@ -5,16 +5,16 @@
     <description>Atualizações do encoder de transmissão</description>
     <language>pt-br</language>
     <item>
-      <title>Versão 1.1.5</title>
-      <pubDate>Mon, 05 Oct 2026 15:40:22 GMT</pubDate>
-      <description><![CDATA[<html><body style="font-family: sans-serif"><p>Uma correção importante e uma melhoria de som.</p><h3>Correções</h3><p><b>A transmissão ficava presa tentando reconectar.</b> Depois de um instante de internet lenta, o programa podia entrar num laço: dizia "Conectado", caía na mesma hora e tentava de novo, sem parar, até alguém fechar e abrir o programa. Na Regional isso acontecia quase todo dia. A causa era do próprio programa: num momento de lentidão, ele dava por perdida uma conexão que estava boa, mas deixava essa conexão aberta — e o servidor, achando que ela ainda transmitia, recusava todas as tentativas seguintes. Agora o programa espera a rede lenta em vez de desistir, e quando desiste de verdade fecha a conexão por completo.</p><p><b>Menos insistência contra o servidor.</b> Quando o servidor recusa várias vezes seguidas, o programa passa a esperar cada vez mais entre uma tentativa e outra, em vez de tentar a cada segundo e meio. No laço acima foram cerca de mil conexões em meia hora contra o servidor da emissora.</p><p><b>O registro de eventos mostra o motivo verdadeiro das quedas.</b> "A conexão caiu durante o envio" agora vem acompanhado do erro técnico, o que ajuda o suporte a separar problema de internet de problema do programa. E quando o servidor aceita a senha mas fecha em seguida, o registro diz isso, em vez de anunciar "No ar".</p><h3>Som</h3><p><b>AAC com mais qualidade no mesmo bitrate.</b> O codificador AAC passou a usar o modo em que testa várias formas de gastar os bits e fica com a melhor. O consumo de internet não muda; quem trabalha um pouco mais é o processador.</p></body></html>]]></description>
+      <title>Versão 1.1.6</title>
+      <pubDate>Wed, 16 Dec 2026 17:40:27 GMT</pubDate>
+      <description><![CDATA[<html><body style="font-family: sans-serif"><p>Três mudanças no que acontece quando a internet do estúdio engasga. Vieram da análise das quedas da Regional em dezembro, comparando o registro do programa com o do servidor, segundo a segundo.</p><h3>Correções</h3><p><b>A rádio volta ao ar mais depressa depois de uma queda.</b> Quando a conexão cai, o servidor da emissora segura o lugar da transmissão por até 30 segundos antes de liberá-lo, e recusa qualquer tentativa nesse intervalo. O programa esperava cada vez mais entre uma tentativa e outra e, quando o lugar enfim ficava livre, levava em média uns 19 segundos para perceber. Agora, enquanto o servidor responde que o lugar está ocupado, o programa tenta de novo a cada 2 segundos, e volta ao ar logo que o lugar é liberado.</p><p><b>O programa não desiste mais de uma conexão que ia voltar.</b> Numa engasgada da internet, o programa largava a conexão depois de 8 segundos sem conseguir enviar — e aí precisava esperar o servidor liberar o lugar. Muitas vezes a internet voltaria poucos segundos depois. Agora ele espera até 25 segundos: se a internet volta nesse tempo, a transmissão continua na mesma conexão, sem queda.</p><h3>Novidade</h3><p><b>Aviso de upload insuficiente.</b> Quando a internet do estúdio passa a enviar menos áudio do que o tempo real, o servidor esgota a reserva e a rádio cai para a playlist, mesmo com o programa dizendo "No ar". Agora o cartão do ON AIR mostra o aviso, e o registro de eventos anota quando começou e quanto durou. O aviso aparece junto com a queda, não antes — mas deixa claro que o motivo foi a internet, e não o programa.</p></body></html>]]></description>
       <enclosure
-        url="https://github.com/bergpinheiro/audio-stream-weblooks-releases/releases/download/v1.1.5/AudioStreamWeblookS-1.1.5-setup.exe"
-        sparkle:version="1.1.5"
-        sparkle:shortVersionString="1.1.5"
+        url="https://github.com/bergpinheiro/audio-stream-weblooks-releases/releases/download/v1.1.6/AudioStreamWeblookS-1.1.6-setup.exe"
+        sparkle:version="1.1.6"
+        sparkle:shortVersionString="1.1.6"
         sparkle:os="windows"
-        sparkle:dsaSignature="MDwCHDSBOifqylFgmMaB+8esWA9GrfEkVOwYMXy47BYCHHxRqQf4N/S8Vas9J3XHtz65Yr0mZMFEv9LlXVg="
-        length="13685895"
+        sparkle:dsaSignature="MD0CHQCHHxlkhKGGghWcg/Y0Yd/+tQNFR/eta+dvBYK+AhxFaKHxwzF7KYa4z0Br7BVjrlyEGh9PuYXXxvot"
+        length="13688589"
         type="application/octet-stream" />
     </item>
   </channel>
